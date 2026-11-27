@@ -10,6 +10,9 @@ import MentorApplyPage from './components/community/MentorApplyPage.jsx'
 import QuestionsPage from './components/community/QuestionsPage.jsx'
 import MentorDashboard from './components/community/MentorDashboard.jsx'
 import AdminPage from './components/community/AdminPage.jsx'
+import RequestCallPage from './components/community/RequestCallPage.jsx'
+import CallPage from './components/community/CallPage.jsx'
+import MeetPage from './components/community/MeetPage.jsx'
 import schoolsData from '../data/mba_schools_data.json'
 
 // ---------------------------------------------------------------------------
@@ -114,6 +117,9 @@ export default function App() {
         <Route path="/schools/:schoolId" element={<SchoolDetailPage />} />
         <Route path="/mentors"           element={<MentorsPage />} />
         <Route path="/mentors/apply"     element={<MentorApplyPage />} />
+        <Route path="/mentors/:mentorId/request" element={<RequestCallPage />} />
+        <Route path="/call"              element={<CallPage />} />
+        <Route path="/meet"              element={<MeetPage />} />
         <Route path="/questions"         element={<QuestionsPage />} />
         <Route path="/mentor"            element={<MentorDashboard />} />
         <Route path="/admin"             element={<AdminPage />} />

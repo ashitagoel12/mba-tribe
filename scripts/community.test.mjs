@@ -1,7 +1,7 @@
 // Offline tests for mentors + Q&A: node scripts/community.test.mjs
 import { memoryStore } from '../api/_store.js'
 import { handle } from '../api/community.js'
-import { validBookingUrl, moderate } from '../api/_community.js'
+import { moderate } from '../api/_community.js'
 
 let fails = 0
 const check = (n, ok, d = '') => { if (!ok) fails++; console.log(`${ok ? '✓' : '✗'} ${n}${d ? '  ' + d : ''}`) }
@@ -19,12 +19,10 @@ const fails_with = async (p, status) => { try { await p; return false } catch (e
 
 const apply = { name: 'Ashita Goel', email: 'a@example.com', schoolId: 'nyu-stern', classYear: '2026', role: 'alum',
   bio: 'Stern MBA 2026. Happy to talk about career switches and international applications.', topics: ['Career switch', 'International'],
-  linkedin: 'https://www.linkedin.com/in/ashitagoel', bookingUrl: 'https://calendly.com/ashita/20min' }
+  linkedin: 'https://www.linkedin.com/in/ashitagoel', timezone: 'America/New_York' }
 
 // Validation
-check('Calendly and Cal.com links accepted', validBookingUrl('https://calendly.com/x') && validBookingUrl('https://cal.com/x/15'))
-check('other links rejected as booking links', !validBookingUrl('https://evil.com/calendly.com') && !validBookingUrl('http://calendly.com/x'))
-check('bad booking link rejected on apply', await fails_with(req('POST', 'apply', { body: { ...apply, bookingUrl: 'https://example.com' } }), 400))
+check('bad LinkedIn link rejected on apply', await fails_with(req('POST', 'apply', { body: { ...apply, linkedin: 'https://example.com/me' } }), 400))
 check('unknown school rejected', await fails_with(req('POST', 'apply', { body: { ...apply, schoolId: 'nope' } }), 400))
 
 // Mentor flow
@@ -37,7 +35,7 @@ const ap = await req('POST', 'admin', { headers: { 'x-admin-token': 'admin-secre
 check('approval returns a private mentor link', /^https:\/\/mba-tribe\.vercel\.app\/mentor\?token=[0-9a-f]{48}$/.test(ap.mentorLink), ap.mentorLink)
 const token = new URL(ap.mentorLink).searchParams.get('token')
 const pub = await req('GET', 'mentors', { query: { school: 'nyu-stern' } })
-check('approved mentor listed for their school', pub.length === 1 && pub[0].bookingUrl === apply.bookingUrl)
+check('approved mentor listed for their school, taking requests', pub.length === 1 && pub[0].accepting === true && !('bookingUrl' in pub[0]))
 check('public listing hides email', !JSON.stringify(pub).includes('a@example.com'))
 
 // Q&A

@@ -169,11 +169,30 @@ Tests: `node scripts/refresh/refresh.test.mjs`
 
 ## Talk to students and alumni
 
-- **/mentors**: approved students and alumni, filterable by school. "Book a free call" opens the mentor's own Calendly or Cal.com link.
+- **/mentors**: approved students and alumni, filterable by school (`/mentors?school=nyu-stern`). Each card has **Request a free call**.
 - **/questions**: a public Q&A board. Anyone can ask (optionally about a school); mentors answer. School pages show their mentors and questions too.
-- **/mentors/apply**: students and alumni apply. **/admin** (password = `ADMIN_TOKEN`): approve or reject mentors, review held posts, issue new mentor links.
-- **/mentor**: a mentor's private inbox, opened from the one-time link shown when you approve them.
+- **/mentors/apply**: students and alumni apply. **/admin** (password = `ADMIN_TOKEN`): approve or reject mentors, review held posts, issue new mentor links, and see call numbers. Approving someone emails them their private link.
+- **/mentor**: a mentor's private page: call settings (time zone, weekly cap, pause), requests to answer, upcoming calls, and Q&A.
 
 Every public question and answer is checked by Claude for spam, abuse and personal contact details. Anything flagged, or anything posted when the check can't run, is held for review. Posting is rate limited per IP. Mentor emails are never shown publicly.
 
-Setup: connect **Upstash for Redis** from the Vercel project's Storage tab (free), and set `ADMIN_TOKEN`. Tests: `node scripts/community.test.mjs`.
+### Request a call
+
+1. **/mentors/:id/request**: the applicant gives name, email, LinkedIn (required), schools considered, what they want to discuss, and 3 to 5 windows of at least 2 hours, 48 hours to 14 days out, in their own time zone.
+2. They get an email and press **Send my request** on **/call**. Only then does the mentor hear about it. Unconfirmed requests lapse after 24 hours.
+3. The mentor's email shows the windows in their time zone. On **/call** they pick a 15 or 30 minute slot, suggest up to 3 other times, or decline.
+4. MBATribe emails both people a calendar invite and a video link (**/meet**, a private Daily room that opens 10 minutes early). Either side can cancel.
+5. A daily job (`/api/cron`, 11:00 UTC) nudges a silent mentor after 24 hours, closes requests after 5 days, sends a reminder within a day of the call, and asks both "did the call happen?" afterwards.
+
+Rules that protect mentors: a weekly call cap (2 by default, 1 to 10), never more open requests than that cap, a pause switch, 3 open requests per applicant (1 per mentor), and two reported no-shows pause an applicant's email. Request notes are checked by Claude for spam.
+
+Privacy: a mentor's email is never shown to applicants, in any page, email or invite. Each email carries its own private link; only a hash of it is stored. Applicants' email and LinkedIn are shown to the mentor they write to. Mail comes from one MBATribe address and replies aren't read.
+
+Code: `api/_calls.js` (flow and rules), `api/_email.js` (Resend and every email), `api/_video.js` (Daily), `api/_ics.js` (invites), `api/calls.js` and `api/cron.js` (endpoints), `src/utils/time.js` (time zones). The feature stays hidden until storage, email, video and `SITE_URL` are all set.
+
+### Setup
+
+- **Upstash for Redis** from the Vercel project's Storage tab (free), and `ADMIN_TOKEN`.
+- For calls: `RESEND_API_KEY`, `EMAIL_FROM` (e.g. `MBATribe <calls@mbatribe.org>`, on a domain verified in Resend), `DAILY_API_KEY`, `SITE_URL` (e.g. `https://mbatribe.org`), and `CRON_SECRET` (any random string; Vercel sends it to the daily job).
+
+Tests: `node scripts/community.test.mjs` and `node scripts/calls.test.mjs` (offline: in-memory store, fake email and video, a controllable clock).

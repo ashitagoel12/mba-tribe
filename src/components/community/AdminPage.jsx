@@ -1,5 +1,6 @@
 import React, { useCallback, useState } from 'react'
 import NavBar from '../NavBar.jsx'
+import AdminCalls from './AdminCalls.jsx'
 import { adminOverview, adminAction } from '../../utils/community.js'
 
 export default function AdminPage() {
@@ -48,7 +49,7 @@ export default function AdminPage() {
                 {data.pending.map(m => (
                   <div key={m.id} className="bg-white border border-slate-200 rounded-xl p-4 text-sm">
                     <p className="font-medium text-slate-800">{m.name} · {m.schoolName} · {m.role} {m.classYear}</p>
-                    <p className="text-slate-500">{m.email} · <a className="underline" href={m.bookingUrl} target="_blank" rel="noopener noreferrer">booking link</a>{m.linkedin && <> · <a className="underline" href={m.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></>}</p>
+                    <p className="text-slate-500">{m.email}{m.linkedin && <> · <a className="underline" href={m.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></>}</p>
                     <p className="text-slate-600 mt-2">{m.bio}</p>
                     <div className="flex gap-2 mt-3">
                       <button onClick={() => act({ action: 'approve', mentorId: m.id }, m.id)} className="bg-emerald-600 text-white rounded-lg px-3 py-1.5">Approve</button>
@@ -59,11 +60,13 @@ export default function AdminPage() {
               </div>
               {Object.entries(links).map(([id, r]) => (
                 <div key={id} className="mt-3 bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm">
-                  <p className="text-emerald-800">Approved. Send this private link to <b>{r.email}</b>; it's shown only once:</p>
+                  <p className="text-emerald-800">{r.emailed ? <>Done. We emailed this private link to <b>{r.email}</b>. A copy, shown only once:</> : <>Approved. Send this private link to <b>{r.email}</b>; it's shown only once:</>}</p>
                   <input readOnly value={r.mentorLink} onFocus={e => e.target.select()} className="mt-2 w-full border border-emerald-200 rounded-lg px-3 py-2 font-mono text-xs bg-white" />
                 </div>
               ))}
             </section>
+
+            <AdminCalls token={token} />
 
             <section>
               <h2 className="font-semibold text-slate-800 mb-3">Held for review ({data.held.length})</h2>

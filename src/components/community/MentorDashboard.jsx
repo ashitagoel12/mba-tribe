@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import NavBar from '../NavBar.jsx'
+import MentorCalls from './MentorCalls.jsx'
 import { mentorHome, answer, timeAgo } from '../../utils/community.js'
 
 const KEY = 'mbatribe:mentorToken'
@@ -50,12 +51,15 @@ export default function MentorDashboard() {
     <div className="min-h-screen bg-slate-50">
       <NavBar />
       <main className="max-w-3xl mx-auto px-4 py-10 space-y-6">
-        <h1 className="text-3xl font-semibold text-slate-800 tracking-tight">Mentor inbox</h1>
+        <h1 className="text-3xl font-semibold text-slate-800 tracking-tight">Your mentor page</h1>
         {state.status === 'loading' && <p className="text-sm text-slate-400">Loading…</p>}
         {state.status === 'error' && <p className="text-sm text-slate-600">{state.message}</p>}
         {state.status === 'ok' && (
           <>
-            <p className="text-slate-600">Hi {state.mentor.name.split(' ')[0]}. These are open questions about {state.mentor.schoolName} and general MBA questions. Keep this link private; it's how the site knows it's you.</p>
+            <p className="text-slate-600">Hi {state.mentor.name.split(' ')[0]}. Keep this link private; it's how the site knows it's you.</p>
+            <MentorCalls token={token} />
+            <h2 className="text-xl font-semibold text-slate-800 pt-4">Questions</h2>
+            <p className="text-slate-600 -mt-3">Open questions about {state.mentor.schoolName} and general MBA questions.</p>
             <div className="flex gap-2 text-sm">
               {[['open', 'Not answered by me'], ['mine', 'My answers'], ['all', 'All']].map(([k, l]) => (
                 <button key={k} onClick={() => setFilter(k)} className={`px-3 py-1.5 rounded-lg ${filter === k ? 'bg-indigo-600 text-white' : 'bg-white border border-slate-200 text-slate-600'}`}>{l}</button>

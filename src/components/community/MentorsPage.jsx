@@ -5,7 +5,10 @@ import MentorCard from './MentorCard.jsx'
 import { getMentors, SCHOOL_OPTIONS } from '../../utils/community.js'
 
 export default function MentorsPage() {
-  const [school, setSchool] = useState('')
+  const [school, setSchool] = useState(() => {
+    const s = new URLSearchParams(window.location.search).get('school') || ''
+    return SCHOOL_OPTIONS.some(o => o.id === s) ? s : ''
+  })
   const [state, setState] = useState({ status: 'loading', mentors: [] })
   useEffect(() => {
     setState(s => ({ ...s, status: 'loading' }))
@@ -16,7 +19,7 @@ export default function MentorsPage() {
       <NavBar />
       <main className="max-w-5xl mx-auto px-4 py-10">
         <h1 className="text-3xl font-semibold text-slate-800 tracking-tight">Talk to students and alumni</h1>
-        <p className="text-slate-600 mt-2 max-w-2xl">Skip the cold LinkedIn messages. Book a free call with someone who has been through the program, or post a question on the <Link to="/questions" className="text-indigo-600 underline">Q&A board</Link>.</p>
+        <p className="text-slate-600 mt-2 max-w-2xl">Skip the cold LinkedIn messages. Request a free 15 or 30 minute call with someone who has been through the program, or post a question on the <Link to="/questions" className="text-indigo-600 underline">Q&A board</Link>.</p>
         <div className="flex flex-wrap items-center gap-3 mt-6 mb-6">
           <select value={school} onChange={e => setSchool(e.target.value)} className="border border-slate-200 rounded-lg px-3 py-2 text-sm bg-white">
             <option value="">All schools</option>
