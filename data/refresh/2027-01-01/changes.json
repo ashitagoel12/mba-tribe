@@ -1,0 +1,506 @@
+{
+  "date": "2027-01-01",
+  "model": "claude-haiku-5-5",
+  "results": [
+    {
+      "id": "harvard-hbs",
+      "name": "Harvard Business School",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "stanford-gsb",
+      "name": "Stanford Graduate School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "wharton-penn",
+      "name": "Wharton School",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "booth-chicago",
+      "name": "Booth School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "kellogg-northwestern",
+      "name": "Kellogg School of Management",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "sloan-mit",
+      "name": "MIT Sloan School of Management",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "columbia-cbs",
+      "name": "Columbia Business School",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "tuck-dartmouth",
+      "name": "Tuck School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "yale-som",
+      "name": "Yale School of Management",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "haas-berkeley",
+      "name": "Haas School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "ross-michigan",
+      "name": "Ross School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "darden-virginia",
+      "name": "Darden School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "fuqua-duke",
+      "name": "Fuqua School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "cornell-johnson",
+      "name": "Samuel Curtis Johnson Graduate School of Management",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "nyu-stern",
+      "name": "Stern School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "anderson-ucla",
+      "name": "Anderson School of Management",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "marshall-usc",
+      "name": "Marshall School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "mccombs-utaustin",
+      "name": "McCombs School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "kenan-flagler-unc",
+      "name": "Kenan-Flagler Business School",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "tepper-cmu",
+      "name": "Tepper School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "goizueta-emory",
+      "name": "Goizueta Business School",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "mcdonough-georgetown",
+      "name": "McDonough School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "kelley-indiana",
+      "name": "Kelley School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "foster-uw",
+      "name": "Michael G. Foster School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "jones-rice",
+      "name": "Jesse H. Jones Graduate School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "simon-rochester",
+      "name": "Simon Business School",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "vanderbilt-owen",
+      "name": "Owen MBA",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "georgia-tech-scheller",
+      "name": "Scheller MBA",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "notre-dame-mendoza",
+      "name": "Mendoza MBA",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "ohio-state-fisher",
+      "name": "Fisher MBA",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "wisconsin",
+      "name": "Wisconsin MBA",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "texas-am-mays",
+      "name": "Mays MBA",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "penn-state-smeal",
+      "name": "Smeal MBA",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "maryland-smith",
+      "name": "Smith MBA",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "minnesota-carlson",
+      "name": "Carlson MBA",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "arizona-state-carey",
+      "name": "W.P. Carey MBA",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "purdue-krannert",
+      "name": "Krannert MBA",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "michigan-state-broad",
+      "name": "Broad MBA",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "byu-marriott",
+      "name": "Marriott MBA",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "boston-university-questrom",
+      "name": "Questrom MBA",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "uc-davis",
+      "name": "UC Davis MBA",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "uci-merage",
+      "name": "Merage MBA",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "boston-college-carroll",
+      "name": "Carroll MBA",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "pittsburgh-katz",
+      "name": "Katz MBA",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "smu-cox",
+      "name": "Cox MBA",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "babson-olin",
+      "name": "Olin MBA",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "thunderbird",
+      "name": "Thunderbird MBA",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "wake-forest",
+      "name": "Wake Forest MBA",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "william-mary-mason",
+      "name": "Mason MBA",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "ucsd-rady",
+      "name": "Rady MBA",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "ut-dallas-jindal",
+      "name": "Jindal School of Management",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "georgia-terry",
+      "name": "Terry College of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "washu-olin",
+      "name": "Olin Business School",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "iowa-state-ivy",
+      "name": "Ivy College of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "miami-herbert",
+      "name": "Herbert Business School",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "utah-eccles",
+      "name": "David Eccles School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "tennessee-haslam",
+      "name": "Haslam College of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "american-kogod",
+      "name": "Kogod School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "arkansas-walton",
+      "name": "Sam M. Walton College of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "kansas",
+      "name": "School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "chapman-argyros",
+      "name": "Argyros School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "tulane-freeman",
+      "name": "Freeman School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "alabama-manderson",
+      "name": "Manderson Graduate School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "kentucky-gatton",
+      "name": "Gatton College of Business and Economics",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "south-carolina-moore",
+      "name": "Moore School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "fordham-gabelli",
+      "name": "Gabelli School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "oklahoma-state-spears",
+      "name": "Spears School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "tcu-neeley",
+      "name": "Neeley School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "rutgers",
+      "name": "Rutgers Business School",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "syracuse-whitman",
+      "name": "Whitman School of Management",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "northeastern-damore-mckim",
+      "name": "D'Amore-McKim School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "baylor-hankamer",
+      "name": "Hankamer School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "pepperdine-graziadio",
+      "name": "Graziadio Business School",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "george-washington",
+      "name": "School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "drexel-lebow",
+      "name": "LeBow College of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "villanova",
+      "name": "Villanova School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "case-western-weatherhead",
+      "name": "Weatherhead School of Management",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "uconn",
+      "name": "School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "temple-fox",
+      "name": "Fox School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "lehigh",
+      "name": "College of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "colorado-leeds",
+      "name": "Leeds School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "arizona-eller",
+      "name": "Eller College of Management",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "baruch-zicklin",
+      "name": "Zicklin School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "nc-at-deese",
+      "name": "Willie A. Deese College of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "stevens-business",
+      "name": "School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "auburn-harbert",
+      "name": "Harbert College of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "lsu-ourso",
+      "name": "E.J. Ourso College of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "binghamton-som",
+      "name": "School of Management",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "charleston-mba",
+      "name": "School of Business MBA",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "oklahoma-price",
+      "name": "Michael F. Price College of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "oregon-lundquist",
+      "name": "Lundquist College of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "mississippi",
+      "name": "School of Business Administration",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "cincinnati-lindner",
+      "name": "Carl H. Lindner College of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "buffalo-suny",
+      "name": "School of Management",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "canisius-wehle",
+      "name": "Richard J. Wehle School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "loyola-maryland-sellinger",
+      "name": "Sellinger School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "detroit-mercy",
+      "name": "College of Business Administration",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "bentley-mccallum",
+      "name": "McCallum Graduate School of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "clemson",
+      "name": "Wilbur O. and Ann Powers College of Business",
+      "error": "API 401: invalid x-api-key"
+    },
+    {
+      "id": "claremont-drucker",
+      "name": "Peter F. Drucker School of Management",
+      "error": "API 401: invalid x-api-key"
+    }
+  ]
+}
