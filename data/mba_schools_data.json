@@ -18572,6 +18572,6 @@
     "dataVersion": "2.0",
     "greNote": "avgGRE is the total score (260-340). 48 values were stored as per-section averages and were converted (x2) on 2026-10-16.",
     "auditNote": "Audited 2026-10-16 (scripts/auditData.py). NC A&T avgGMAT removed (school waives the GMAT and publishes no average). Placeholder employer names removed for 4 schools.",
-    "lastRefresh": "2026-10-16"
+    "lastRefresh": "2027-01-01"
   }
 }
